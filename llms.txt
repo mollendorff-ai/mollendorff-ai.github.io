@@ -28,4 +28,4 @@ Five pages, each a question people ask, answered with a range, a chance or a cho
 
 ## Also
 
-- Ref: https://github.com/mollendorff-ai/ref turns a web page into clean JSON for an AI agent.
+- Ref: https://github.com/mollendorff-ai/ref renders web pages and PDFs into compact JSON for an AI agent.
