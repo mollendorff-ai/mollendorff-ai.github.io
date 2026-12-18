@@ -1,0 +1,57 @@
+# Möllendorff AI site roadmap
+#
+# WHAT to do - milestones only
+#
+# See: git log for what changed
+# See: docs/adr/ for the reasons, where there are any
+#
+# How to work an item, with any agent tool: see AGENTS.md and docs/SESSIONS.md.
+
+current: LINK_CHECK
+
+shipped:
+  - version: "home page"
+    date: "2026-11-13"
+    summary: "Home page in English and Quebec French, with Forge Studio as the hero (PRs #1 and #2)"
+  - version: "claims check"
+    date: "2026-11-15"
+    summary: "scripts/check-claims.sh and its workflow: the case count and the install line against Forge (PRs #3 to #5, and the check since)"
+  - version: "games"
+    date: "2026-11-21"
+    summary: "The home page, its French version and llms.txt say what Forge's games do (PRs #6 and #7)"
+  - version: "well-known and question pages"
+    date: "2026-11-27"
+    summary: "security.txt, and five question pages in each language, each opening its model in Forge Studio (PRs #8 and #9)"
+  - version: "Ref, compact JSON"
+    date: "2026-12-15"
+    summary: "The Ref blurb says compact JSON, web pages and PDFs, as Ref's README does (PR #10)"
+  - version: "claims check green again"
+    date: "2026-12-18"
+    summary: "Forge's two changed models re-embedded, the case count at 2,500, a dead link removed, and the Ref wording as its README says now: signed-in reads stay local, reads only, 1.13.0 (PRs #11 and #12)"
+
+upcoming:
+  - summary: "Check that every Forge link on a page exists"
+    goal: "LINK_CHECK"
+    deliverables:
+      - "The check reads the models in the Studio links and the docs the home page links to, but not the other Forge links: the price-cut pages linked to price_cut_unsure.yaml after Forge removed it (404), and only a reader would have found it"
+      - "Add to scripts/check-claims.sh: every github.com/mollendorff-ai/forge/blob/main/... link on any page and in llms.txt is on Forge's main branch, in English and French"
+  - summary: "Check the figures on the question pages against their models"
+    goal: "FIGURES_CHECK"
+    deliverables:
+      - "The text of a question page (66 in 100, 65.4 in 100, the table of figures) is written by hand from what the model gives; the check only compares the model in the link with Forge's file"
+      - "Find a way to check the main figures of each page against Forge's own output (for example forge calculate and forge simulate on the file), or to make a stale one fail the check"
+  - summary: "Say where the tools' versions and counts are written, and check them"
+    goal: "FACTS_CHECK"
+    deliverables:
+      - "Ref's latest release (1.13.0) is written in llms.txt and in the organization README (mollendorff-ai/.github, profile/README.md), and Forge's case count in the home pages and the organization README; the check covers only the case count on the home pages"
+      - "Check Ref's release in llms.txt against Ref's Cargo.toml on its main branch, or stop writing it there"
+      - "The organization README is another repository: a stale number there is found by hand until a check exists"
+  - summary: "Decide what comes after the question pages trial"
+    goal: "QUESTION_PAGES_TRIAL"
+    deliverables:
+      - "The five question pages are a trial (Forge's roadmap item M-QUESTION-PAGES-TRIAL); the owner decides whether to keep them, add more or drop them"
+      - "Nothing to build until he decides"
+
+backlog:
+  - "A check that the English and French pages hold the same figures"
+  - "A check that sitemap.xml lists every page"
