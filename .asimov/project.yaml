@@ -1,0 +1,23 @@
+identity:
+  name: "mollendorff-ai.github.io"
+  type: static-site
+
+description: "Home page of Möllendorff AI at mollendorff.ai, in English and Quebec French, with five question pages in each language, each opening a Forge model in Forge Studio. Plain HTML served by GitHub Pages; no build step."
+
+stack:
+  - "HTML with inline CSS, no scripts"
+  - "GitHub Pages (.nojekyll, CNAME mollendorff.ai)"
+  - "scripts/check-claims.sh (bash and python3), run by .github/workflows/claims.yml on every push and every Monday"
+
+conventions:
+  - "One sentence per line in docs (for git diffs)"
+  - "English and French in step: the same facts and figures in both, hreflang links between them, sitemap.xml listing every page"
+  - "Claims are checked against Forge's and Ref's own repositories, never written from memory"
+  - "A claim that can go stale gets a check in scripts/check-claims.sh"
+
+# Non-negotiable. The same rules are in AGENTS.md.
+coding_standards:
+  - "No scripts, no cookies and nothing loaded from other sites; styles inline in each page"
+  - "scripts/check-claims.sh passes before every commit and is never loosened"
+  - "A question page opens the file that Forge's main branch holds in examples/questions, byte for byte, and its figures are what that model gives"
+  - "Everything in the repository is public at mollendorff.ai: nothing private, no handoffs"
