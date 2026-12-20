@@ -43,7 +43,7 @@ upcoming:
   - summary: "Say where the tools' versions and counts are written, and check them"
     goal: "FACTS_CHECK"
     deliverables:
-      - "Ref's latest release (1.13.0) is written in llms.txt and in the organization README (mollendorff-ai/.github, profile/README.md), and Forge's case count in the home pages and the organization README; the check covers only the case count on the home pages"
+      - "Ref's latest release (1.14.0, which went stale within a day when it was tagged on 2026-12-19) is written in llms.txt and in the organization README (mollendorff-ai/.github, profile/README.md), and Forge's case count in the home pages and the organization README; the check covers only the case count on the home pages"
       - "Check Ref's release in llms.txt against Ref's Cargo.toml on its main branch, or stop writing it there"
       - "The organization README is another repository: a stale number there is found by hand until a check exists"
   - summary: "Decide what comes after the question pages trial"
