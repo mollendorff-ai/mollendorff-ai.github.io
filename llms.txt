@@ -28,4 +28,4 @@ Five pages, each a question people ask, answered with a range, a chance or a cho
 
 ## Also
 
-- Ref: https://github.com/mollendorff-ai/ref reads web pages and PDFs, including pages you are signed in to, on your own machine, and returns compact JSON for an agent or a pipeline. Cookies stay on the machine; it does not click or fill in forms. Latest release 1.13.0; releases come with SHA-256 checksums and build attestations, not signatures.
+- Ref: https://github.com/mollendorff-ai/ref reads web pages and PDFs, including pages you are signed in to, on your own machine, and returns compact JSON for an agent or a pipeline. Cookies stay on the machine; it does not click or fill in forms. Latest release 1.14.0; releases come with SHA-256 checksums and build attestations, not signatures.
