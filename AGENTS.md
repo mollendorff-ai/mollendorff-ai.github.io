@@ -108,6 +108,7 @@ The README states only what the site does; check it against the site when that c
 ## Where things are
 
 - `AGENTS.md` (this page) holds the rules, for every agent.
+- [crew/The-Oak.md](crew/The-Oak.md) holds The Oak, the charter of the Argonauts.
 - [docs/SESSIONS.md](docs/SESSIONS.md) holds how a session works: starting, pull requests, the handoff.
 - `.asimov/` holds the project's data: conventions and the roadmap.
 - `CLAUDE.md` only points here, for tools that read that file.
