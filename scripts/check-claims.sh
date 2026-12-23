@@ -35,13 +35,16 @@ else
   done
 fi
 
-# Every page of Forge's docs the home page links to is on Forge's main branch
-for page in $(grep -ohE 'github.com/mollendorff-ai/forge/blob/main/docs/[A-Z]+\.md' index.html fr/index.html llms.txt | sort -u); do
-  path=${page#github.com/mollendorff-ai/forge/blob/main/}
-  if curl -fsSL -o /dev/null "https://raw.githubusercontent.com/mollendorff-ai/forge/main/$path"; then
+# Every file of Forge's that a page, llms.txt or security.txt links to is on
+# Forge's main branch
+linking=$(find . -name .git -prune -o \( -name '*.html' -o -name llms.txt -o -name security.txt \) -print | sed 's|^\./||' | sort)
+prefix='github.com/mollendorff-ai/forge/blob/main/'
+# The path ends before an anchor, a query or a sentence's full stop
+for path in $(grep -ohE "$prefix[A-Za-z0-9_./%-]*[A-Za-z0-9_%-]" $linking | sed "s|^$prefix||" | sort -u); do
+  if curl -fsSL --retry 3 -o /dev/null "https://raw.githubusercontent.com/mollendorff-ai/forge/main/$path"; then
     echo "$path: on Forge's main branch: ok"
   else
-    echo "$path is linked from the home page but is not on Forge's main branch"; status=1
+    echo "$path is not on Forge's main branch; linked from: $(grep -lF "$prefix$path" $linking | tr '\n' ' ')"; status=1
   fi
 done
 
