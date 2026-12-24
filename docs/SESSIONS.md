@@ -15,8 +15,7 @@ A lesson that holds for every session goes here, in the pull request of the sess
 ## Pull requests
 
 - Open a pull request when the work is ready, as ready for review, not a draft.
-- The owner lands a pull request, with merge method Merge, never squash.
-  Merge one only on the owner's yes.
+- A crew pull request lands under the standing orders in [AGENTS.md](../AGENTS.md), with merge method Merge, never squash, and with no yes from the owner.
 - The check is `claims`.
   A completed check suite is not a green one: read each check run's conclusion.
 - If `main` is red, the pull request that fixes it lands first.
