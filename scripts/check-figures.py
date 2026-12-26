@@ -21,7 +21,6 @@ import re
 import subprocess
 import sys
 import tempfile
-import urllib.request
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 MODELS = "https://raw.githubusercontent.com/mollendorff-ai/forge/main/examples/questions/"
@@ -35,7 +34,10 @@ def forge(*args):
 
 
 def model(name):
-    text = urllib.request.urlopen(MODELS + name, timeout=60).read().decode()
+    # curl retries what is passing (a 429 or a 503); a missing file fails at once
+    text = subprocess.run(
+        ["curl", "-fsSL", "--retry", "3", MODELS + name], check=True, capture_output=True
+    ).stdout.decode()
     (WORK / name).write_text(text, encoding="utf-8")
     return text
 
