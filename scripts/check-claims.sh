@@ -71,4 +71,15 @@ if not bad:
 sys.exit(bad)
 PY
 done
+
+# The figures written on the question pages are what Forge's latest release
+# gives for their models
+forge_dir=$(mktemp -d)
+trap 'rm -rf "$forge_dir"' EXIT
+if curl -fsSL --retry 3 https://raw.githubusercontent.com/mollendorff-ai/forge/main/install.sh \
+  | FORGE_INSTALL_DIR="$forge_dir" sh >/dev/null; then
+  python3 scripts/check-figures.py "$forge_dir/forge" || status=1
+else
+  echo "cannot install Forge to check the figures"; status=1
+fi
 exit $status

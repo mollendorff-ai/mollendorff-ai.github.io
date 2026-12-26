@@ -7,7 +7,7 @@
 #
 # How to work an item, with any agent tool: see AGENTS.md and docs/SESSIONS.md.
 
-current: LINK_CHECK
+current: FACTS_CHECK
 
 shipped:
   - version: "home page"
@@ -28,18 +28,14 @@ shipped:
   - version: "claims check green again"
     date: "2026-12-18"
     summary: "Forge's two changed models re-embedded, the case count at 2,500, a dead link removed, and the Ref wording as its README says now: signed-in reads stay local, reads only, 1.13.0 (PRs #11 and #12)"
+  - version: "links check"
+    date: "2026-12-23"
+    summary: "Every file of Forge's that a page, llms.txt or security.txt links to is checked (PR #20)"
+  - version: "figures check"
+    date: "2026-12-26"
+    summary: "scripts/check-figures.py: the figures on the question pages against Forge's output for their models"
 
 upcoming:
-  - summary: "Check that every Forge link on a page exists"
-    goal: "LINK_CHECK"
-    deliverables:
-      - "The check reads the models in the Studio links and the docs the home page links to, but not the other Forge links: the price-cut pages linked to price_cut_unsure.yaml after Forge removed it (404), and only a reader would have found it"
-      - "Add to scripts/check-claims.sh: every github.com/mollendorff-ai/forge/blob/main/... link on any page and in llms.txt is on Forge's main branch, in English and French"
-  - summary: "Check the figures on the question pages against their models"
-    goal: "FIGURES_CHECK"
-    deliverables:
-      - "The text of a question page (66 in 100, 65.4 in 100, the table of figures) is written by hand from what the model gives; the check only compares the model in the link with Forge's file"
-      - "Find a way to check the main figures of each page against Forge's own output (for example forge calculate and forge simulate on the file), or to make a stale one fail the check"
   - summary: "Say where the tools' versions and counts are written, and check them"
     goal: "FACTS_CHECK"
     deliverables:
