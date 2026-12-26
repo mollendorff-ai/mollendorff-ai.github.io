@@ -7,7 +7,7 @@ description: "Home page of Möllendorff AI at mollendorff.ai, in English and Que
 stack:
   - "HTML with inline CSS, no scripts"
   - "GitHub Pages (.nojekyll, CNAME mollendorff.ai)"
-  - "scripts/check-claims.sh (bash and python3), run by .github/workflows/claims.yml on every push and every Monday"
+  - "scripts/check-claims.sh and scripts/check-figures.py (bash and python3), run by .github/workflows/claims.yml on every push and every Monday"
 
 conventions:
   - "One sentence per line in docs (for git diffs)"

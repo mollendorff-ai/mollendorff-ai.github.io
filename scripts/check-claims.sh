@@ -3,7 +3,7 @@
 # It fails when N is more than Forge really has, or 500 or more below it.
 set -euo pipefail
 cd "$(dirname "$0")/.."
-actual=$(curl -fsSL https://raw.githubusercontent.com/mollendorff-ai/forge/main/validation/gnumeric/README.md \
+actual=$(curl -fsSL --retry 3 https://raw.githubusercontent.com/mollendorff-ai/forge/main/validation/gnumeric/README.md \
   | grep -o '[0-9],[0-9][0-9][0-9] formula tests' | head -1 | tr -d ', a-z')
 [ -n "$actual" ] || { echo "cannot read the case count from Forge"; exit 1; }
 status=0
@@ -22,13 +22,13 @@ check fr/index.html
 
 # The install line given to an AI is the one Forge's README gives, and the
 # script it runs is there
-readme=$(curl -fsSL https://raw.githubusercontent.com/mollendorff-ai/forge/main/README.md)
+readme=$(curl -fsSL --retry 3 https://raw.githubusercontent.com/mollendorff-ai/forge/main/README.md)
 line=$(printf '%s\n' "$readme" | grep -o 'curl -fsSL https://raw.githubusercontent.com/mollendorff-ai/forge/main/install.sh | sh -s -- --examples' | head -1 || true)
 if [ -z "$line" ]; then
   echo "Forge's README gives no install.sh line"
   status=1
 else
-  curl -fsSL -o /dev/null https://raw.githubusercontent.com/mollendorff-ai/forge/main/install.sh \
+  curl -fsSL --retry 3 -o /dev/null https://raw.githubusercontent.com/mollendorff-ai/forge/main/install.sh \
     || { echo "install.sh is not on Forge's main branch"; status=1; }
   for f in index.html fr/index.html llms.txt; do
     if grep -qF "$line" "$f"; then echo "$f: install line ok"; else echo "$f: install line differs from Forge's README"; status=1; fi
@@ -52,7 +52,7 @@ done
 # byte, the file in Forge's examples/questions on its main branch
 for page in $(find questions fr/questions -name index.html | sort); do
   python3 - "$page" <<'PY' || status=1
-import base64, gzip, re, sys, urllib.request
+import base64, gzip, re, subprocess, sys
 page = sys.argv[1]
 html = open(page, encoding="utf-8").read()
 links = set(re.findall(r'forge\.mollendorff\.ai/#name=([\w.]+)&amp;gzip=([\w-]+)', html))
@@ -61,7 +61,8 @@ for name, data in links:
     model = gzip.decompress(base64.urlsafe_b64decode(data + "=" * (-len(data) % 4)))
     url = "https://raw.githubusercontent.com/mollendorff-ai/forge/main/examples/questions/" + name
     try:
-        main = urllib.request.urlopen(url).read()
+        # curl retries what is passing (a 429 or a 503); a missing file fails at once
+        main = subprocess.run(["curl", "-fsSL", "--retry", "3", url], check=True, capture_output=True).stdout
     except Exception as e:
         print(f"{page}: {name} is not on Forge's main branch ({e})"); bad = 1; continue
     if model != main:
@@ -71,4 +72,15 @@ if not bad:
 sys.exit(bad)
 PY
 done
+
+# The figures written on the question pages are what Forge's latest release
+# gives for their models
+forge_dir=$(mktemp -d)
+trap 'rm -rf "$forge_dir"' EXIT
+if curl -fsSL --retry 3 https://raw.githubusercontent.com/mollendorff-ai/forge/main/install.sh \
+  | FORGE_INSTALL_DIR="$forge_dir" sh >/dev/null; then
+  python3 scripts/check-figures.py "$forge_dir/forge" || status=1
+else
+  echo "cannot install Forge to check the figures"; status=1
+fi
 exit $status
