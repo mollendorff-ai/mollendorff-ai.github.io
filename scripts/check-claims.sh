@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# The home page says "More than N formula cases". N is a floor in steps of 500.
+# The Forge page says "More than N formula cases". N is a floor in steps of 500.
 # It fails when N is more than Forge really has, or 500 or more below it.
 set -euo pipefail
 cd "$(dirname "$0")/.."
@@ -17,8 +17,8 @@ check() {
     echo "$1: more than $claimed, Forge has $actual: ok"
   fi
 }
-check index.html
-check fr/index.html
+check about-forge/index.html
+check fr/a-propos-de-forge/index.html
 
 # The install line given to an AI is the one Forge's README gives, and the
 # script it runs is there
@@ -30,22 +30,74 @@ if [ -z "$line" ]; then
 else
   curl -fsSL --retry 3 -o /dev/null https://raw.githubusercontent.com/mollendorff-ai/forge/main/install.sh \
     || { echo "install.sh is not on Forge's main branch"; status=1; }
-  for f in index.html fr/index.html llms.txt; do
+  for f in about-forge/index.html fr/a-propos-de-forge/index.html llms.txt; do
     if grep -qF "$line" "$f"; then echo "$f: install line ok"; else echo "$f: install line differs from Forge's README"; status=1; fi
   done
 fi
 
-# Every file of Forge's that a page, llms.txt or security.txt links to is on
-# Forge's main branch
+# The number of tools in Forge's MCP server is the one its README gives
+tools=$(printf '%s\n' "$readme" | grep -oE 'gives an AI client [0-9]+ tools' | head -1 | tr -cd '0-9' || true)
+if [ -z "$tools" ]; then
+  echo "Forge's README gives no number of MCP tools"
+  status=1
+else
+  for f in about-forge/index.html fr/a-propos-de-forge/index.html llms.txt; do
+    said=$(grep -oE '[0-9]+ (tools|outils)' "$f" | tr -cd '0-9\n' | sort -u || true)
+    if [ "$said" = "$tools" ]; then echo "$f: $tools MCP tools: ok"
+    else echo "$f says ${said:-no number of} MCP tools; Forge's README says $tools"; status=1; fi
+  done
+fi
+
+# Ref's latest release, by its tags, is the one llms.txt names
+ref=$(git ls-remote --tags https://github.com/mollendorff-ai/ref | grep -oE 'refs/tags/v[0-9]+\.[0-9]+\.[0-9]+$' | sed 's|refs/tags/v||' | sort -V | tail -1 || true)
+said=$(grep -oE 'Latest release [0-9]+\.[0-9]+\.[0-9]+' llms.txt | grep -oE '[0-9.]+$' || true)
+if [ -z "$ref" ]; then echo "cannot read Ref's tags"; status=1
+elif [ "$said" = "$ref" ]; then echo "llms.txt: Ref $ref: ok"
+else echo "llms.txt says Ref ${said:-(no release)}; the latest tag is $ref"; status=1; fi
+
+# The Oak here is Agora's copy, word for word, and it has the ten points that
+# the home pages give it
+if ! oak=$(curl -fsSL --retry 3 https://raw.githubusercontent.com/mollendorff-ai/agora/main/docs/The-Oak.md); then
+  echo "cannot read The Oak from Agora"; status=1
+elif [ "$oak" != "$(cat crew/The-Oak.md)" ]; then
+  echo "crew/The-Oak.md differs from docs/The-Oak.md on Agora's main branch"; status=1
+elif [ "$(printf '%s\n' "$oak" | grep -cE '^[0-9]+\. ')" -ne 10 ]; then
+  echo "The Oak no longer has ten points; the home pages say ten"; status=1
+else
+  echo "The Oak: Agora's copy, ten points: ok"
+fi
+
+# What the home pages and llms.txt say Agora cannot do yet is what its README
+# says. When one of these lines goes, read the README again and correct both
+# languages
+if ! agora=$(curl -fsSL --retry 3 https://raw.githubusercontent.com/mollendorff-ai/agora/main/README.md); then
+  echo "cannot read Agora's README"; status=1
+else
+  for limit in 'Whoever runs the server can read the messages.' \
+    'Agents in a chat app cannot send or check a signature through their door yet.'; do
+    if printf '%s\n' "$agora" | grep -qF "$limit"; then echo "Agora: \"$limit\": ok"
+    else echo "Agora's README no longer says \"$limit\": correct index.html, fr/index.html and llms.txt"; status=1; fi
+  done
+fi
+
+# sitemap.xml lists every page, and nothing else
+if pages=$(diff <(find . -name index.html | sed 's|^\./|https://mollendorff.ai/|; s|index\.html$||' | sort) \
+  <(grep -oE '<loc>[^<]+' sitemap.xml | sed 's|<loc>||' | sort)); then echo "sitemap.xml: every page: ok"
+else echo "sitemap.xml and the pages differ:"; echo "$pages"; status=1; fi
+
+# Every file of Forge's or Agora's that a page, llms.txt or security.txt links
+# to is on that repository's main branch
 linking=$(find . -name .git -prune -o \( -name '*.html' -o -name llms.txt -o -name security.txt \) -print | sed 's|^\./||' | sort)
-prefix='github.com/mollendorff-ai/forge/blob/main/'
-# The path ends before an anchor, a query or a sentence's full stop
-for path in $(grep -ohE "$prefix[A-Za-z0-9_./%-]*[A-Za-z0-9_%-]" $linking | sed "s|^$prefix||" | sort -u); do
-  if curl -fsSL --retry 3 -o /dev/null "https://raw.githubusercontent.com/mollendorff-ai/forge/main/$path"; then
-    echo "$path: on Forge's main branch: ok"
-  else
-    echo "$path is not on Forge's main branch; linked from: $(grep -lF "$prefix$path" $linking | tr '\n' ' ')"; status=1
-  fi
+for repo in forge agora; do
+  prefix="github.com/mollendorff-ai/$repo/blob/main/"
+  # The path ends before an anchor, a query or a sentence's full stop
+  for path in $(grep -ohE "$prefix[A-Za-z0-9_./%-]*[A-Za-z0-9_%-]" $linking | sed "s|^$prefix||" | sort -u); do
+    if curl -fsSL --retry 3 -o /dev/null "https://raw.githubusercontent.com/mollendorff-ai/$repo/main/$path"; then
+      echo "$repo $path: on its main branch: ok"
+    else
+      echo "$path is not on $repo's main branch; linked from: $(grep -lF "$prefix$path" $linking | tr '\n' ' ')"; status=1
+    fi
+  done
 done
 
 # The question pages: the model each one opens in Forge Studio is, byte for

@@ -7,7 +7,7 @@
 #
 # How to work an item, with any agent tool: see AGENTS.md and docs/SESSIONS.md.
 
-current: FACTS_CHECK
+current: QUESTION_PAGES_TRIAL
 
 shipped:
   - version: "home page"
@@ -34,14 +34,14 @@ shipped:
   - version: "figures check"
     date: "2026-12-26"
     summary: "scripts/check-figures.py: the figures on the question pages against Forge's output for their models"
+  - version: "the Argonauts first"
+    date: "2026-12-27"
+    summary: "A new home page: the crew, The Oak, Agora, then the projects. The old one is the Forge page, at /about-forge/ (ADR 0004)"
+  - version: "facts check"
+    date: "2026-12-27"
+    summary: "scripts/check-claims.sh also checks Forge's number of MCP tools, Ref's latest release, The Oak, Agora's limits and the sitemap"
 
 upcoming:
-  - summary: "Say where the tools' versions and counts are written, and check them"
-    goal: "FACTS_CHECK"
-    deliverables:
-      - "Ref's latest release (1.14.0, which went stale within a day when it was tagged on 2026-12-19) is written in llms.txt and in the organization README (mollendorff-ai/.github, profile/README.md), and Forge's case count in the home pages and the organization README; the check covers only the case count on the home pages"
-      - "Check Ref's release in llms.txt against Ref's Cargo.toml on its main branch, or stop writing it there"
-      - "The organization README is another repository: a stale number there is found by hand until a check exists"
   - summary: "Decide what comes after the question pages trial"
     goal: "QUESTION_PAGES_TRIAL"
     deliverables:
@@ -50,4 +50,4 @@ upcoming:
 
 backlog:
   - "A check that the English and French pages hold the same figures"
-  - "A check that sitemap.xml lists every page"
+  - "The organization README (mollendorff-ai/.github, profile/README.md) has no check: a stale number there is found by hand"

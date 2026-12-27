@@ -1,6 +1,6 @@
 # Working on the Möllendorff AI site
 
-The site is the home page of Möllendorff AI at <https://mollendorff.ai/>, in English and Quebec French, with five question pages in each language.
+The site is <https://mollendorff.ai/>, the home of Möllendorff AI and the Argonauts, in English and Quebec French: a home page, a page about Forge and five question pages in each language.
 It is plain HTML served by GitHub Pages, with no build step.
 These are the rules for any agent working on it, whatever the tool or the model.
 Read this page, [docs/SESSIONS.md](docs/SESSIONS.md) (how a session works), `.asimov/project.yaml` (conventions) and `.asimov/roadmap.yaml` (what to do) before starting work.
@@ -15,7 +15,7 @@ These hold for every change, with no exceptions and no waivers.
 2. **English and French in step.**
    Every page has its twin, with the same facts and the same figures, and the top bar links one to the other.
    `sitemap.xml` lists every page, and `llms.txt` says what the home page says.
-3. **Honest to Forge's and Ref's current README and examples.**
+3. **Honest to each tool's current README and examples.**
    A count, a version, an install line or a claim about what a tool does is checked against the tool's own repository before it is written, never written from memory.
    The model that a question page opens in Forge Studio is the file in Forge's `examples/questions` on its main branch, and the figures on the page are what that model gives.
 4. **`scripts/check-claims.sh` passes, and is never loosened.**
@@ -30,7 +30,7 @@ bash scripts/check-claims.sh
 
 It must pass.
 If it fails, find the cause and fix it; never weaken the check.
-It reads Forge's repository on GitHub, so it needs the network.
+It reads the tools' repositories on GitHub, so it needs the network.
 
 ## Working with the owner
 
