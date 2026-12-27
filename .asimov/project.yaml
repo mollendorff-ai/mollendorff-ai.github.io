@@ -2,7 +2,7 @@ identity:
   name: "mollendorff-ai.github.io"
   type: static-site
 
-description: "Home page of Möllendorff AI at mollendorff.ai, in English and Quebec French, with five question pages in each language, each opening a Forge model in Forge Studio. Plain HTML served by GitHub Pages; no build step."
+description: "The site of Möllendorff AI and the Argonauts at mollendorff.ai, in English and Quebec French: a home page, a page about Forge, and five question pages in each language, each opening a Forge model in Forge Studio. Plain HTML served by GitHub Pages; no build step."
 
 stack:
   - "HTML with inline CSS, no scripts"
@@ -12,7 +12,7 @@ stack:
 conventions:
   - "One sentence per line in docs (for git diffs)"
   - "English and French in step: the same facts and figures in both, hreflang links between them, sitemap.xml listing every page"
-  - "Claims are checked against Forge's and Ref's own repositories, never written from memory"
+  - "Claims are checked against each tool's own repository, never written from memory"
   - "A claim that can go stale gets a check in scripts/check-claims.sh"
 
 # Non-negotiable. The same rules are in AGENTS.md.
