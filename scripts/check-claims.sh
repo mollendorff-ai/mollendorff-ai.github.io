@@ -92,6 +92,13 @@ else
   echo "Agora's roadmap no longer says that signing is on trial: correct index.html, fr/index.html and llms.txt"; status=1
 fi
 
+# Forge-games, which the home pages and llms.txt link to, holds its first game
+if curl -fsSL --retry 3 https://raw.githubusercontent.com/mollendorff-ai/forge-games/main/README.md | grep -qi 'one slip'; then
+  echo "Forge-games: One slip is in its README: ok"
+else
+  echo "Forge-games' README on its main branch does not name One slip: the home pages link to a game that is not there"; status=1
+fi
+
 # sitemap.xml lists every page, and nothing else
 if pages=$(diff <(find . -name index.html | sed 's|^\./|https://mollendorff.ai/|; s|index\.html$||' | sort) \
   <(grep -oE '<loc>[^<]+' sitemap.xml | sed 's|<loc>||' | sort)); then echo "sitemap.xml: every page: ok"

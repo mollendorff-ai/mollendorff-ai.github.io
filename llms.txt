@@ -50,3 +50,4 @@ Five pages, each a question people ask, answered with a range, a chance or a cho
 - Daneel: https://github.com/mollendorff-ai/daneel is a hobby experiment on whether values can sit where learning can't rewrite them. Untested, and not for serious use.
 - Asimov: https://github.com/mollendorff-ai/asimov holds working rules for coding agents, with a pause that anyone can call. For sandboxes only.
 - Kinship Protocol: https://github.com/mollendorff-ai/kinship-protocol is a hobby thought experiment: would different AIs, given game theory and a calculator, each decide that cooperating pays? Partly serious, partly a joke, and it says which is which.
+- Forge-games: https://github.com/mollendorff-ai/forge-games holds small games about real questions, played in Forge. Every number is marked as sourced or as the crew's guess, so you can change it and play again.
