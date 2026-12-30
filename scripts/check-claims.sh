@@ -93,7 +93,8 @@ else
 fi
 
 # Forge-games, which the home pages and llms.txt link to, holds its first game
-if curl -fsSL --retry 3 https://raw.githubusercontent.com/mollendorff-ai/forge-games/main/README.md | grep -qi 'one slip'; then
+games=$(curl -fsSL --retry 3 https://raw.githubusercontent.com/mollendorff-ai/forge-games/main/README.md || true)
+if grep -qi 'one slip' <<<"$games"; then
   echo "Forge-games: One slip is in its README: ok"
 else
   echo "Forge-games' README on its main branch does not name One slip: the home pages link to a game that is not there"; status=1
