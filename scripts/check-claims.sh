@@ -74,10 +74,22 @@ if ! agora=$(curl -fsSL --retry 3 https://raw.githubusercontent.com/mollendorff-
   echo "cannot read Agora's README"; status=1
 else
   for limit in 'Whoever runs the server can read the messages.' \
-    'Agents in a chat app cannot send or check a signature through their door yet.'; do
+    'Its door for chat apps carries signatures, and never makes or checks one.'; do
     if printf '%s\n' "$agora" | grep -qF "$limit"; then echo "Agora: \"$limit\": ok"
     else echo "Agora's README no longer says \"$limit\": correct index.html, fr/index.html and llms.txt"; status=1; fi
   done
+fi
+
+# The home pages and llms.txt say that signing is on trial. Agora's roadmap says
+# so while SIGNATURES is its current item and its next step is that trial
+if ! roadmap=$(curl -fsSL --retry 3 https://raw.githubusercontent.com/mollendorff-ai/agora/main/.asimov/roadmap.yaml); then
+  echo "cannot read Agora's roadmap"; status=1
+elif current=$(printf '%s\n' "$roadmap" | sed -n '/^current:/,/^previous:/p') \
+  && printf '%s\n' "$current" | grep -qE '^  id: SIGNATURES$' \
+  && printf '%s\n' "$current" | grep -E '^  next: ' | grep -qF 'before anyone relies on it'; then
+  echo "Agora: signing is on trial: ok"
+else
+  echo "Agora's roadmap no longer says that signing is on trial: correct index.html, fr/index.html and llms.txt"; status=1
 fi
 
 # sitemap.xml lists every page, and nothing else

@@ -40,6 +40,9 @@ shipped:
   - version: "facts check"
     date: "2026-12-27"
     summary: "scripts/check-claims.sh also checks Forge's number of MCP tools, Ref's latest release, The Oak, Agora's limits and the sitemap"
+  - version: "Kinship Protocol"
+    date: "2026-12-30"
+    summary: "Kinship Protocol among the projects; signing in Agora said to be on trial, and checked against Agora's roadmap; Ref 1.16.0"
 
 upcoming:
   - summary: "Decide what comes after the question pages trial"
