@@ -97,6 +97,14 @@ else
   echo "Agora's roadmap no longer says that signing is on trial: correct index.html, fr/index.html and llms.txt"; status=1
 fi
 
+# Forge-games, which the home pages and llms.txt link to, holds its first game
+games=$(curl -fsSL --retry 3 https://raw.githubusercontent.com/mollendorff-ai/forge-games/main/README.md || true)
+if grep -qi 'one slip' <<<"$games"; then
+  echo "Forge-games: One slip is in its README: ok"
+else
+  echo "Forge-games' README on its main branch does not name One slip: the home pages link to a game that is not there"; status=1
+fi
+
 # The home pages and llms.txt say that Asimov turns every approval prompt off
 if ! asimov=$(curl -fsSL --retry 3 https://raw.githubusercontent.com/mollendorff-ai/asimov/main/README.md); then
   echo "cannot read Asimov's README"; status=1
