@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Forge : des modèles financiers en texte brut</title>
-<meta name="description" content="Forge calcule des modèles financiers écrits en texte brut : que les gens peuvent lire, que l’IA peut écrire et qui sont calculés de la même façon chaque fois. Code source ouvert. Essayez-le dans votre navigateur.">
+<meta name="description" content="Forge calcule des modèles financiers écrits en texte brut : que les gens peuvent lire, que l’IA peut écrire et dont chaque résultat vient d’une formule vérifiable. Code source ouvert. Essayez-le dans votre navigateur.">
 <link rel="canonical" href="https://mollendorff.ai/fr/a-propos-de-forge/">
 <link rel="alternate" hreflang="en" href="https://mollendorff.ai/about-forge/">
 <link rel="alternate" hreflang="fr" href="https://mollendorff.ai/fr/a-propos-de-forge/">
@@ -13,7 +13,7 @@
 <meta property="og:url" content="https://mollendorff.ai/fr/a-propos-de-forge/">
 <meta property="og:locale" content="fr_CA">
 <meta property="og:title" content="Des modèles financiers en texte brut">
-<meta property="og:description" content="Forge calcule des modèles financiers écrits en texte brut : que les gens peuvent lire, que l’IA peut écrire et qui sont calculés de la même façon chaque fois.">
+<meta property="og:description" content="Forge calcule des modèles financiers écrits en texte brut : que les gens peuvent lire, que l’IA peut écrire et dont chaque résultat vient d’une formule vérifiable.">
 <meta property="og:image" content="https://mollendorff.ai/img/card.png">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="color-scheme" content="light dark">
@@ -109,7 +109,7 @@ footer p { margin: 0 0 6px; max-width: 44em }
     <div class="hero">
       <div>
         <h1>Des modèles financiers en texte brut.</h1>
-        <p class="lead">Forge calcule un modèle qui se lit comme une page : des données nommées, des formules, des tableaux. Les gens peuvent le réviser, les agents d’IA peuvent l’écrire, et il donne la même réponse chaque fois.</p>
+        <p class="lead">Forge calcule un modèle qui se lit comme une page : des données nommées, des formules, des tableaux. Les gens peuvent le réviser, les agents d’IA peuvent l’écrire, et chaque résultat vient d’une formule que vous pouvez vérifier.</p>
         <div class="actions">
           <a class="btn" href="https://forge.mollendorff.ai/">Ouvrir Forge Studio</a>
           <a class="quiet" href="#ai">Laissez votre IA l’essayer</a>
@@ -157,14 +157,17 @@ footer p { margin: 0 0 6px; max-width: 44em }
     <section id="ai">
       <h2>Ou laissez votre IA l’essayer.</h2>
       <p>Forge est fait pour les agents d’IA. Collez ceci dans Claude, ChatGPT, Grok ou toute IA qui peut exécuter des commandes (un agent de programmation, ou un robot conversationnel qui peut exécuter du code). Elle installe Forge en quelques secondes, lance l’exemple de la boutique de bagels et vérifie deux résultats avec son propre code au lieu de croire Forge sur parole.</p>
-      <textarea class="prompt" readonly rows="14" aria-label="Un texte à coller dans votre IA" spellcheck="false">Essaie Forge, le moteur de modèles financiers de Möllendorff AI : https://github.com/mollendorff-ai/forge (en Rust; la crate s'appelle mollendorff-forge). Ne le compile pas à partir des sources. Installe le binaire de la version publiée et ses exemples avec :
+      <textarea class="prompt" readonly rows="17" aria-label="Un texte à coller dans votre IA" spellcheck="false">Essaie Forge, le moteur de modèles financiers de Möllendorff AI : https://github.com/mollendorff-ai/forge (en Rust; la crate s'appelle mollendorff-forge). Ne le compile pas à partir des sources. Installe le binaire de la version publiée et ses exemples avec :
 
-curl -fsSL https://raw.githubusercontent.com/mollendorff-ai/forge/main/install.sh | sh -s -- --examples
+curl -fsSLo forge-install.sh https://raw.githubusercontent.com/mollendorff-ai/forge/main/install.sh
+sh forge-install.sh --examples
 
 Ensuite, avec le binaire forge installé :
 1. Lance `forge calculate forge-examples/bagel/bagel.yaml --dry-run` et dis-moi comment se passe la première année de la boutique de bagels : revenus, bénéfice et pire mois.
 2. Ne te contente pas de comparer avec les chiffres du README de Forge : ils viennent aussi de Forge. Vérifie deux résultats toi-même : recalcule-les à partir des données de bagel.yaml et costs.yaml avec ton propre code, et dis si ça concorde.
 3. Change une donnée (le prix à la douzaine, par exemple), recalcule, et explique ce qui a changé et pourquoi. Réponds en français.
+
+Ensuite, je continuerai à te poser des questions sur ce modèle et des hypothèses du genre « et si »; réponds à partir du modèle et de Forge lui-même, et sers-toi de `forge --help` et de `forge &lt;commande&gt; --help` pour tout ce que Forge peut faire d'autre.
 
 Si tu ne peux pas exécuter de commandes ici, dis-le clairement et n'invente aucun résultat. Dirige-moi plutôt vers Forge Studio (https://forge.mollendorff.ai/), où je peux ouvrir moi-même l'exemple des bagels dans un navigateur.</textarea>
       <p class="fine">Le texte nomme le projet exactement, parce que « Forge » est un nom très répandu, et il installe le binaire publié au lieu de laisser l’IA le compiler pendant plusieurs minutes. Sur un téléphone, touchez la boîte, puis Tout sélectionner et Copier.</p>
@@ -176,9 +179,9 @@ Si tu ne peux pas exécuter de commandes ici, dis-le clairement et n'invente auc
       <p>Le même modèle et le même moteur servent quatre façons de travailler. Dans chacune, peu importe qui écrit le modèle, Forge fait les calculs, et chaque nombre remonte à une formule.</p>
       <div class="ways">
         <div class="way"><h3>Une personne seule</h3><p>Un modèle est un fichier texte. Changez une donnée, lancez <code>forge calculate</code>, et le fichier montre chaque résultat qui a bougé, prêt à garder dans git comme du code. Aucune IA nécessaire.</p></div>
-        <div class="way"><h3>Une personne avec une IA</h3><p>L’IA écrit le modèle et l’explique; Forge fait tous les calculs, donc aucun nombre n’est deviné par l’IA. <a href="https://github.com/mollendorff-ai/forge/blob/main/docs/PROMPTS.md">Cinq requêtes testées</a> pour commencer (en anglais).</p></div>
-        <div class="way"><h3>Un pipeline sans IA</h3><p>Forge comme calculateur dans un traitement financier, en fin de mois par exemple : les mêmes données donnent les mêmes nombres, une formule en échec arrête le traitement, et les résultats sortent en JSON, en CSV ou en classeur Excel.</p></div>
-        <div class="way"><h3>Un pipeline avec IA</h3><p>Là où Forge se dirige : un agent lit un nouveau rapport et écrit le modèle, Forge le vérifie et le calcule, et une personne révise le changement.</p></div>
+        <div class="way"><h3>Une personne avec une IA</h3><p>L’IA écrit le modèle et l’explique; Forge fait tous les calculs, donc aucun nombre n’est deviné par l’IA. <a href="https://github.com/mollendorff-ai/forge/blob/main/docs/PROMPTS.md">Sept requêtes testées</a> pour commencer (en anglais).</p></div>
+        <div class="way"><h3>Un pipeline sans IA</h3><p>Forge comme calculateur dans un traitement financier, en fin de mois par exemple : les mêmes données donnent les mêmes nombres (une simulation a besoin d’un germe pour cela), une formule en échec arrête le traitement, et les résultats sortent en JSON, en CSV ou en classeur Excel.</p></div>
+        <div class="way"><h3>Un pipeline avec IA</h3><p>Un agent lit un nouveau rapport et écrit le modèle, Forge le vérifie et le calcule, et une personne révise le changement.</p></div>
       </div>
       <figure class="sheet flow" aria-label="Un pipeline d’IA avec Forge, étape par étape">
         <figcaption><span>un pipeline d’IA</span><span>aucune intervention humaine avant la révision</span></figcaption>
@@ -190,7 +193,7 @@ Si tu ne peux pas exécuter de commandes ici, dis-le clairement et n'invente auc
           <div class="row"><code><span class="n">5</span> <span class="k">personne</span> révise un diff de formules et de données, pas un classeur à croire sur parole</code></div>
         </div>
       </figure>
-      <p class="fine">Les deux premières façons ont été suivies de bout en bout par des agents d’IA qui n’avaient jamais vu Forge. Les deux pipelines reposent sur des commandes qui fonctionnent, mais n’ont pas encore été exécutés en entier; celui avec IA sera présenté avec Sentinel, un pipeline d’analyse de résultats financiers bâti sur Forge. Chaque façon, avec son diagramme et ses commandes : <a href="https://github.com/mollendorff-ai/forge/blob/main/docs/WORKFLOWS.md">le guide des flux de travail</a> (en anglais).</p>
+      <p class="fine">Des agents d’IA qui n’avaient jamais vu Forge ont suivi la deuxième façon de bout en bout. Le pipeline avec IA a été exécuté sur de vrais rapports d’entreprises par Sentinel, une démonstration d’analyse de résultats financiers bâtie sur Forge; une personne a lancé chaque exécution. Le pipeline sans IA repose sur des commandes qui fonctionnent, mais personne n’en a encore exécuté un en entier en production. Chaque façon, avec son diagramme et ses commandes : <a href="https://github.com/mollendorff-ai/forge/blob/main/docs/WORKFLOWS.md">le guide des flux de travail</a> (en anglais).</p>
     </section>
 
     <section>
@@ -208,7 +211,7 @@ Si tu ne peux pas exécuter de commandes ici, dis-le clairement et n'invente auc
 
     <section>
       <h2>Un moteur, trois façons de s’en servir.</h2>
-      <p>Forge est écrit en Rust. Il lit un modèle en YAML et le calcule avec plus de 200 fonctions de type Excel, en plus des scénarios, de la simulation Monte-Carlo, des diagrammes en tornade, des arbres de décision et la théorie des jeux (équilibres de jeux à un nombre quelconque de joueurs, diffusion des stratégies dans une population, et tournois de jeux répétés). Il exporte vers Excel et importe à partir d’Excel.</p>
+      <p>Forge est écrit en Rust. Il lit un modèle en YAML et le calcule avec plus de 200 fonctions de type Excel, en plus des scénarios, de la simulation Monte-Carlo, des diagrammes en tornade, des arbres de décision et la théorie des jeux (équilibres, diffusion des stratégies dans une population, et tournois de jeux répétés). Il exporte vers Excel et importe à partir d’Excel.</p>
       <div class="ways">
         <div class="way"><h3>Dans votre navigateur</h3><p><a href="https://forge.mollendorff.ai/">Forge Studio</a>, conçu pour le téléphone, sans rien à installer.</p></div>
         <div class="way"><h3>En ligne de commande</h3><p><code>forge calculate model.yaml</code> sur macOS, Linux ou Windows. Une seule ligne l’installe sur macOS ou Linux; le <a href="https://github.com/mollendorff-ai/forge#quick-start" hreflang="en">guide de démarrage</a> (en anglais) la donne, avec les autres façons.</p></div>
@@ -218,8 +221,8 @@ Si tu ne peux pas exécuter de commandes ici, dis-le clairement et n'invente auc
 
     <section>
       <h2>Vérifié, pas cru sur parole.</h2>
-      <p>Un outil de calcul financier doit être exact. Plus de 2 500 cas de formules comparent Forge à Gnumeric et à LibreOffice, les simulations et les statistiques sont comparées à R, et les jeux à Gambit, à la bibliothèque axelrod, à egttools et à R. Les tests sont dans le dépôt et s’exécutent à chaque changement.</p>
-      <p>Ce qui ne fonctionne pas encore est <a href="https://github.com/mollendorff-ai/forge#status-and-known-limitations" hreflang="en">indiqué dans le README</a> (en anglais), pas caché. Forge 10 est une version candidate.</p>
+      <p>Un outil de calcul financier doit être exact. Plus de 2 500 cas de formules comparent Forge à Gnumeric et à LibreOffice, les simulations et les statistiques sont comparées à R, et les jeux à Gambit, à la bibliothèque axelrod, à egttools et à R. Ces comparaisons sont dans le dépôt et s’exécutent quand le moteur change, et chaque semaine.</p>
+      <p>Ce qui ne fonctionne pas encore est <a href="https://github.com/mollendorff-ai/forge/blob/main/docs/FEATURES.md#known-limitations" hreflang="en">indiqué dans la documentation</a> (en anglais), pas caché. Forge 10 est une version candidate.</p>
     </section>
 
     <section>
