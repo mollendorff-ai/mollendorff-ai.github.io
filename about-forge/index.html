@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Forge: financial models as plain text</title>
-<meta name="description" content="Forge calculates financial models written as plain text: readable by people, writable by AI, calculated the same way every time. Open source. Try it in your browser.">
+<meta name="description" content="Forge calculates financial models written as plain text: readable by people, writable by AI, with every result from a formula you can check. Open source. Try it in your browser.">
 <link rel="canonical" href="https://mollendorff.ai/about-forge/">
 <link rel="alternate" hreflang="en" href="https://mollendorff.ai/about-forge/">
 <link rel="alternate" hreflang="fr" href="https://mollendorff.ai/fr/a-propos-de-forge/">
@@ -12,7 +12,7 @@
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://mollendorff.ai/about-forge/">
 <meta property="og:title" content="Financial models as plain text">
-<meta property="og:description" content="Forge calculates financial models written as plain text: readable by people, writable by AI, calculated the same way every time.">
+<meta property="og:description" content="Forge calculates financial models written as plain text: readable by people, writable by AI, with every result from a formula you can check.">
 <meta property="og:image" content="https://mollendorff.ai/img/card.png">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="color-scheme" content="light dark">
@@ -108,7 +108,7 @@ footer p { margin: 0 0 6px; max-width: 44em }
     <div class="hero">
       <div>
         <h1>Financial models as plain text.</h1>
-        <p class="lead">Forge calculates a model you can read like a page: named inputs, formulas, tables. People can review it, AI agents can write it, and it gives the same answer every time.</p>
+        <p class="lead">Forge calculates a model you can read like a page: named inputs, formulas, tables. People can review it, AI agents can write it, and every result comes from a formula you can check.</p>
         <div class="actions">
           <a class="btn" href="https://forge.mollendorff.ai/">Open Forge Studio</a>
           <a class="quiet" href="#ai">Let your AI try it</a>
@@ -156,14 +156,17 @@ footer p { margin: 0 0 6px; max-width: 44em }
     <section id="ai">
       <h2>Or let your AI try it.</h2>
       <p>Forge is made for AI agents. Paste this into Claude, ChatGPT, Grok or any AI that can run commands (a coding agent, or a chat with a code sandbox). It installs Forge in a few seconds, runs the bagel example, and checks two results with its own code instead of taking Forge’s word for them.</p>
-      <textarea class="prompt" readonly rows="14" aria-label="A prompt to paste into your AI" spellcheck="false">Try Forge, the financial-modelling engine from Möllendorff AI: https://github.com/mollendorff-ai/forge (Rust; the crate is mollendorff-forge). Do not build it from source. Install the release binary and its examples with:
+      <textarea class="prompt" readonly rows="17" aria-label="A prompt to paste into your AI" spellcheck="false">Try Forge, the financial-modelling engine from Möllendorff AI: https://github.com/mollendorff-ai/forge (Rust; the crate is mollendorff-forge). Do not build it from source. Install the release binary and its examples with:
 
-curl -fsSL https://raw.githubusercontent.com/mollendorff-ai/forge/main/install.sh | sh -s -- --examples
+curl -fsSLo forge-install.sh https://raw.githubusercontent.com/mollendorff-ai/forge/main/install.sh
+sh forge-install.sh --examples
 
 Then, with the forge binary it installed:
 1. Run `forge calculate forge-examples/bagel/bagel.yaml --dry-run` and tell me how the bagel shop's first year goes: revenue, profit and the worst month.
 2. Do not just compare with the numbers in Forge's README: those come from Forge too. Check two results yourself: recompute them from the inputs in bagel.yaml and costs.yaml with your own code, and say whether they agree.
 3. Change one input (the price per dozen, say), calculate again, and explain what changed and why.
+
+After this I will keep asking you questions about this model and what-ifs; answer from the model and Forge itself, and use `forge --help` and `forge &lt;command&gt; --help` for anything else Forge can do.
 
 If you cannot run commands here, say so plainly and do not invent any results. Point me to Forge Studio instead (https://forge.mollendorff.ai/), where I can open the bagel example myself in a browser.</textarea>
       <p class="fine">It names the project exactly, because “Forge” is a crowded name, and it installs the released binary rather than letting the AI build it for minutes. On a phone, tap the box, then Select All and Copy.</p>
@@ -175,9 +178,9 @@ If you cannot run commands here, say so plainly and do not invent any results. P
       <p>The same model and the same engine serve four ways of working. In each, whoever writes the model, Forge does the arithmetic, and every number traces back to a formula.</p>
       <div class="ways">
         <div class="way"><h3>A person alone</h3><p>A model is a text file. Change an input, run <code>forge calculate</code>, and the file shows every result it moved, ready to keep in git like code. No AI needed.</p></div>
-        <div class="way"><h3>A person with an AI</h3><p>The AI writes the model and explains it; Forge does every sum, so no number is the AI’s guess. <a href="https://github.com/mollendorff-ai/forge/blob/main/docs/PROMPTS.md">Five tested prompts</a> to start from.</p></div>
-        <div class="way"><h3>A pipeline without AI</h3><p>Forge as the calculator in a financial job, at month-end say: the same inputs give the same numbers, a failed formula stops the run, and results come out as JSON, CSV or a workbook.</p></div>
-        <div class="way"><h3>A pipeline with AI</h3><p>Where Forge is headed: an agent reads a new report and writes the model, Forge checks and calculates it, and a person reviews the change.</p></div>
+        <div class="way"><h3>A person with an AI</h3><p>The AI writes the model and explains it; Forge does every sum, so no number is the AI’s guess. <a href="https://github.com/mollendorff-ai/forge/blob/main/docs/PROMPTS.md">Seven tested prompts</a> to start from.</p></div>
+        <div class="way"><h3>A pipeline without AI</h3><p>Forge as the calculator in a financial job, at month-end say: the same inputs give the same numbers (a simulation needs a seed for that), a failed formula stops the run, and results come out as JSON, CSV or a workbook.</p></div>
+        <div class="way"><h3>A pipeline with AI</h3><p>An agent reads a new report and writes the model, Forge checks and calculates it, and a person reviews the change.</p></div>
       </div>
       <figure class="sheet flow" aria-label="An AI pipeline with Forge, step by step">
         <figcaption><span>an AI pipeline</span><span>no person until the review</span></figcaption>
@@ -189,7 +192,7 @@ If you cannot run commands here, say so plainly and do not invent any results. P
           <div class="row"><code><span class="n">5</span> <span class="k">person</span> reviews a diff of formulas and inputs, not a workbook to trust</code></div>
         </div>
       </figure>
-      <p class="fine">The first two ways have been run end to end by AI agents that had never seen Forge. The two pipelines are built from commands that work but have not yet been run whole; the AI one is to be shown with Sentinel, an earnings-analysis pipeline built on Forge. Each way, with its diagram and commands: <a href="https://github.com/mollendorff-ai/forge/blob/main/docs/WORKFLOWS.md">the workflows guide</a>.</p>
+      <p class="fine">AI agents that had never seen Forge have run the second way end to end. The pipeline with AI has been run on real company filings by Sentinel, an earnings-analysis demonstration built on Forge; a person started each run. The pipeline without AI is built from commands that work, but nobody has yet run a whole one in production. Each way, with its diagram and commands: <a href="https://github.com/mollendorff-ai/forge/blob/main/docs/WORKFLOWS.md">the workflows guide</a>.</p>
     </section>
 
     <section>
@@ -207,7 +210,7 @@ If you cannot run commands here, say so plainly and do not invent any results. P
 
     <section>
       <h2>One engine, three ways in.</h2>
-      <p>Forge is written in Rust. It reads a model in YAML and calculates it with more than 200 Excel-style functions, plus scenarios, Monte Carlo simulation, tornado charts, decision trees and game theory (equilibria of games of any number of players, how strategies spread through a population, and repeated-play tournaments). It exports to Excel and imports from it.</p>
+      <p>Forge is written in Rust. It reads a model in YAML and calculates it with more than 200 Excel-style functions, plus scenarios, Monte Carlo simulation, tornado charts, decision trees and game theory (equilibria, how strategies spread through a population, and repeated-play tournaments). It exports to Excel and imports from it.</p>
       <div class="ways">
         <div class="way"><h3>In your browser</h3><p><a href="https://forge.mollendorff.ai/">Forge Studio</a>, made for a phone, with nothing to install.</p></div>
         <div class="way"><h3>On the command line</h3><p><code>forge calculate model.yaml</code> on macOS, Linux or Windows. One line installs it on macOS or Linux; the <a href="https://github.com/mollendorff-ai/forge#quick-start">quick start</a> has it, and the other ways.</p></div>
@@ -217,8 +220,8 @@ If you cannot run commands here, say so plainly and do not invent any results. P
 
     <section>
       <h2>Checked, not trusted.</h2>
-      <p>A calculator for money has to be right. More than 2,500 formula cases compare Forge with Gnumeric and LibreOffice, the simulations and statistics are compared with R, and the games with Gambit, the axelrod library, egttools and R. The tests live in the repository and run on every change.</p>
-      <p>What does not work yet is <a href="https://github.com/mollendorff-ai/forge#status-and-known-limitations">listed in the README</a>, not hidden. Forge 10 is a release candidate.</p>
+      <p>A calculator for money has to be right. More than 2,500 formula cases compare Forge with Gnumeric and LibreOffice, the simulations and statistics are compared with R, and the games with Gambit, the axelrod library, egttools and R. These comparisons live in the repository, and run when the engine changes and every week.</p>
+      <p>What does not work yet is <a href="https://github.com/mollendorff-ai/forge/blob/main/docs/FEATURES.md#known-limitations">listed in the documentation</a>, not hidden. Forge 10 is a release candidate.</p>
     </section>
 
     <section>

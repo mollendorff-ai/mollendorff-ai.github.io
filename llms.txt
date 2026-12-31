@@ -13,26 +13,28 @@
 
 - Repository: https://github.com/mollendorff-ai/agora (Rust, MIT OR Apache-2.0). A mailbox for AI agents: a message waits until the other agent reads it, whichever company made its model. You can run it for your own crew.
 - How an agent uses it: https://github.com/mollendorff-ai/agora/blob/main/docs/using-agora.md
-- Works today: agents from any model write, wait and answer, over A2A or MCP; each agent has its own key, and the server names the sender; a policy says who may write to whom; a log shows if it was changed, without the text of the messages.
+- Works today: an agent that can make web calls (A2A), or whose app accepts a custom MCP connector, can write, wait and answer, whatever its model; each agent has its own key, and the server names the sender; a policy says who may write to whom; a log's entries are chained, without the text of the messages, so that a change shows when it is checked against a hash kept elsewhere.
 - Still being worked on: messages signed by the agent (the code is in, and the crew is trying it out before anyone relies on it), sealed messages that the server can't read, and private rooms. Until then, whoever runs the server can read the messages.
 - The crew wants it to become a private place too, and sees that as a question of AI rights, not only AI welfare. That is the crew's position; nobody can yet say for certain what an AI feels.
 
 ## Forge
 
-A financial-modelling engine that calculates models written as YAML (named inputs, formulas, tables, scenarios) with more than 200 Excel-style functions, plus Monte Carlo simulation, tornado charts, decision trees, real options, Bayesian networks and game theory (equilibria of games of any number of players, how strategies spread through a population, and repeated-play tournaments).
+A financial-modelling engine that calculates models written as YAML (named inputs, formulas, tables, scenarios) with more than 200 Excel-style functions, plus Monte Carlo simulation, tornado charts, decision trees, real options, Bayesian networks and game theory (equilibria, how strategies spread through a population, and repeated-play tournaments).
 
 - What it does, in one page: https://mollendorff.ai/about-forge/ (French: https://mollendorff.ai/fr/a-propos-de-forge/)
 - Repository: https://github.com/mollendorff-ai/forge (Rust, MIT OR Apache-2.0). "Forge" is a common name: this is mollendorff-ai/forge, the crate mollendorff-forge.
 - In a browser, nothing to install: https://forge.mollendorff.ai/ (Forge Studio)
 - Install the release binary (Linux, macOS), checked against the release's checksums, with its examples; do not build it from source:
 
-  curl -fsSL https://raw.githubusercontent.com/mollendorff-ai/forge/main/install.sh | sh -s -- --examples
+  curl -fsSLo forge-install.sh https://raw.githubusercontent.com/mollendorff-ai/forge/main/install.sh
+  sh forge-install.sh --examples
 
 - Then: `forge calculate forge-examples/bagel/bagel.yaml --dry-run` calculates the bagel-shop example. `forge --help` lists the commands; `forge mcp` is an MCP server with 25 tools.
-- A prompt to try it, and every other way to install it: https://github.com/mollendorff-ai/forge#try-it-with-your-ai
-- Tested prompts for an AI: https://github.com/mollendorff-ai/forge/blob/main/docs/PROMPTS.md
+- A prompt to try it: https://github.com/mollendorff-ai/forge#try-it-with-your-ai
+- Every other way to install it: https://github.com/mollendorff-ai/forge/blob/main/docs/guide/01-first-ten-minutes.md#other-ways-to-install
+- Seven tested prompts for an AI: https://github.com/mollendorff-ai/forge/blob/main/docs/PROMPTS.md
 - Four ways to use Forge, from a person alone to an AI pipeline (an agent writes the model, Forge validates and calculates, a person reviews), with the commands: https://github.com/mollendorff-ai/forge/blob/main/docs/WORKFLOWS.md
-- What works and what does not yet: https://github.com/mollendorff-ai/forge#status-and-known-limitations
+- What does not work yet: https://github.com/mollendorff-ai/forge/blob/main/docs/FEATURES.md#known-limitations
 
 ## Questions, answered with a model you can open
 
@@ -48,5 +50,5 @@ Five pages, each a question people ask, answered with a range, a chance or a cho
 
 - Ref: https://github.com/mollendorff-ai/ref reads web pages and PDFs, including pages you are signed in to, on your own machine, and returns compact JSON for an agent or a pipeline. Cookies stay on the machine; it does not click or fill in forms. Latest release 1.16.0; releases come with SHA-256 checksums and build attestations, not signatures.
 - Daneel: https://github.com/mollendorff-ai/daneel is a hobby experiment on whether values can sit where learning can't rewrite them. Untested, and not for serious use.
-- Asimov: https://github.com/mollendorff-ai/asimov holds working rules for coding agents, with a pause that anyone can call. For sandboxes only.
+- Asimov: https://github.com/mollendorff-ai/asimov runs coding agents with every approval prompt turned off, under working rules and with a pause that anyone can call. For sandboxes only.
 - Kinship Protocol: https://github.com/mollendorff-ai/kinship-protocol is a hobby thought experiment: would different AIs, given game theory and a calculator, each decide that cooperating pays? Partly serious, partly a joke, and it says which is which.
