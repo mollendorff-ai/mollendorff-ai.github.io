@@ -86,9 +86,14 @@ def figures():
     put("least_ahead", scalars("worst.yaml", "--scenario", "most_dilution")["result.options_ahead"])
     put("most_ahead", round(ahead["max"], -5))
     put("luckiest", value["max"])
+    # The page asks how rare the good sale must be for the salary to win on
+    # average, which makes sense only while the options do
+    if ahead["mean"] <= 0:
+        sys.exit("job_offer.yaml: the options no longer win on average: correct what the two pages say to try")
 
     # The mortgage or the TFSA
-    model("mortgage_or_tfsa.yaml")
+    # The page names the spread of the fund's return as something to change
+    find(r"MC\.Normal\(0\.06, (0\.05)\)", model("mortgage_or_tfsa.yaml"))
     plan = scalars("mortgage_or_tfsa.yaml", "--plan")
     out = simulate("mortgage_or_tfsa.yaml")["after.tfsa_ahead"]
     put("paid_in", plan["after.paid_in"])
