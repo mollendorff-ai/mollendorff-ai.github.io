@@ -43,6 +43,9 @@ shipped:
   - version: "Kinship Protocol"
     date: "2026-12-30"
     summary: "Kinship Protocol among the projects; signing in Agora said to be on trial, and checked against Agora's roadmap; Ref 1.16.0"
+  - version: "pages check"
+    date: "2026-12-31"
+    summary: "scripts/check-pages.py holds the pages to the site's own rules, the same numbers in both languages among them; the organization page's facts are checked too"
 
 upcoming:
   - summary: "Decide what comes after the question pages trial"
@@ -50,7 +53,3 @@ upcoming:
     deliverables:
       - "The five question pages are a trial (Forge's roadmap item M-QUESTION-PAGES-TRIAL); the owner decides whether to keep them, add more or drop them"
       - "Nothing to build until he decides"
-
-backlog:
-  - "A check that the English and French pages hold the same figures"
-  - "The organization README (mollendorff-ai/.github, profile/README.md) has no check: a stale number there is found by hand"
