@@ -20,6 +20,10 @@ check() {
 check about-forge/index.html
 check fr/a-propos-de-forge/index.html
 
+# The site's own rules: no scripts, nothing from other sites, twins in step,
+# links that work
+python3 scripts/check-pages.py || status=1
+
 # The install line given to an AI is the one Forge's README gives, and the
 # script it runs is there
 readme=$(curl -fsSL --retry 3 https://raw.githubusercontent.com/mollendorff-ai/forge/main/README.md)
@@ -90,6 +94,24 @@ elif current=$(printf '%s\n' "$roadmap" | sed -n '/^current:/,/^previous:/p') \
   echo "Agora: signing is on trial: ok"
 else
   echo "Agora's roadmap no longer says that signing is on trial: correct index.html, fr/index.html and llms.txt"; status=1
+fi
+
+# The organization page, https://github.com/mollendorff-ai, is another repository
+# without a check of its own: its facts that go stale are checked here
+if ! org=$(curl -fsSL --retry 3 https://raw.githubusercontent.com/mollendorff-ai/.github/main/profile/README.md); then
+  echo "cannot read the organization page"; status=1
+else
+  said=$(grep -oE 'Released \([0-9.]+\)' <<<"$org" | tr -cd '0-9.' || true)
+  if [ -n "$ref" ] && [ "$said" = "$ref" ]; then echo "organization page: Ref $ref: ok"
+  else echo "the organization page says Ref ${said:-(no release)}; the latest tag is ${ref:-unknown}"; status=1; fi
+  said=$(grep -oE 'over [0-9],[0-9]{3} formula cases' <<<"$org" | tr -cd '0-9' || true)
+  if [ -n "$said" ] && [ "$said" -le "$actual" ] && [ $((actual - said)) -lt 500 ]; then
+    echo "organization page: over $said formula cases, Forge has $actual: ok"
+  else echo "the organization page says over ${said:-(no number of)} formula cases; Forge has $actual"; status=1; fi
+  for line in 'ten points' 'signed messages, which are on trial' 'whoever runs the server can read the messages'; do
+    if grep -qF "$line" <<<"$org"; then echo "organization page: \"$line\": ok"
+    else echo "the organization page no longer says \"$line\", as the home pages do"; status=1; fi
+  done
 fi
 
 # sitemap.xml lists every page, and nothing else
