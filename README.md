@@ -13,7 +13,8 @@ The Forge page gives a prompt to paste into an AI, with the one-line install fro
 The model shown at its top is a real one: saved as `shop.yaml`, `forge calculate shop.yaml` gives the numbers beside it.
 
 `scripts/check-claims.sh` runs on every push and every Monday.
-It checks the claims that can go stale against the tools' own repositories: Forge's case count, install line and number of MCP tools, Ref's latest release, The Oak, and what Agora can't do yet.
+It runs `scripts/check-pages.py`, which holds the pages to the site's own rules: no scripts, nothing from other sites, the same numbers in both languages, and links that work.
+It also checks the claims that can go stale, here and on the [organization page](https://github.com/mollendorff-ai), against the tools' own repositories: Forge's case count, install line and number of MCP tools, Ref's latest release, The Oak, and what Agora can't do yet.
 
 `questions/` and `fr/questions/` hold five pages each (a job offer's stock options, the mortgage or a TFSA, a food truck's break-even, matching a rival's price cut, a settlement offer), a trial of Forge's roadmap item M-QUESTION-PAGES-TRIAL. Each page opens its model in Forge Studio from a link with the model after the `#`; the link is the gzipped file `examples/questions/*.yaml` of Forge, and `scripts/check-claims.sh` checks it is still the file on Forge's main branch, and that the figures written on the pages are what Forge's latest release gives for those models (`scripts/check-figures.py`). `sitemap.xml` lists every page. The pages have their styles inline and no scripts.
 
